@@ -18,7 +18,7 @@ echo.
 powershell -NoProfile -Command "if (Get-NetTCPConnection -State Listen -LocalPort 3002 -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }"
 if errorlevel 1 (
   echo Subindo o backend na porta 3002...
-  start "StockFlow Backend" /d "%RAIZ%backend-django" cmd /k python manage.py runserver 3002
+  start "StockFlow Backend" /d "%RAIZ%backend" cmd /k python manage.py runserver 3002
 ) else (
   echo Backend ja estava no ar.
 )
